@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- Created By CodingNepal -->
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <!-- <title>Responsive Sidebar Menu</title> -->
+    <link rel="stylesheet" href="styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+  </head>
+  <body>
+    <input type="checkbox" id="check">
+    <label for="check">
+      <i class="fas fa-bars" id="btn"></i>
+      <i class="fas fa-times" id="cancel"></i>
+    </label>
+    <div class="sidebar">
+      <header>Cordinator</header>
+      
+        <a href="Profile.html" target="contentFrame" >
+            <i class="fas fa-qrcode"> </i><span>Profile</span>
+        </a>
+      
+        <a href="hu/index.html" target="contentFrame">
+          <i class="fas fa-link"> </i><span>Sessions</span>
+      </a>
+
+        <a href="MedicalSubmission.html" target="contentFrame">
+            <i class="fas fa-stream"> </i><span>Medicals</span>
+        </a>
+
+      <a href="#">
+         <i class="fas fa-calendar"></i>
+        <span>Daily Rep</span>
+      </a>
+      <a href="#">
+        <i class="far fa-question-circle"></i>
+        <span>Monthly Rep</span>
+      </a>
+      <a href="#">
+        <i class="far fa-envelope"></i>
+        <span>Contact</span>
+      </a>
+      <a href="../lecturelogin.html">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+    <div class="mainContent">
+        <iframe src="../Profile.html" frameboard="0" name="contentFrame" height="800" width="100%"></iframe>
+    </div>
+
+     <!-- Add Bootstrap JS -->
+     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+     <script>
+      // Hide the sidebar when a link is clicked
+      const links = document.querySelectorAll('.sidebar a');
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          document.getElementById('check').checked = false;
+        });
+      });
+    
+      // Open the popup when the "Contact" link is clicked
+      const contactLink = document.getElementById('contactLink');
+      contactLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        const popupWindow = window.open('Cordinator\popup.html', 'popupWindow', 'width=400,height=300');
+        if (popupWindow) {
+          popupWindow.focus();
+        }
+      });
+    </script>
+
+ 
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Session Management</title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body>
+        
+            <h1>SESSION MANAGEMENT</h1>
+            
+            <div class="input-section">
+                <label for="degreeSelect">Choose a degree:</label>
+                <select id="degreeSelect">
+                    <option value="" disabled selected>Select a degree</option>
+                </select>
+            </div>
+            
+            <div class="input-section">
+                <label for="batchSelect">Choose a batch:</label>
+                <select id="batchSelect">
+                    <option value="" disabled selected>Select a batch</option>
+                </select>
+            </div>
+            
+            <div id="semesterYearSelect" class="input-section" style="display: none;">
+                <label for="semesterSelect">Choose a semester:</label>
+                <select id="semesterSelect">
+                    <option value="" disabled selected>Select a semester</option>
+                </select>
+                
+                <label for="yearSelect">Choose a year:</label>
+                <select id="yearSelect">
+                    <option value="" disabled selected>Select a year</option>
+                </select>
+            </div>
+            
+            <div class="input-section">
+                <label for="lectureSelect">Choose a coordinator lecture ID:</label>
+                <select id="lectureSelect">
+                    <option value="" disabled selected>Select a lecture ID</option>
+                </select>
+                <button id="viewModulesBtn">View Modules</button>
+            </div>
+            
+            <div id="studentInfo"></div>
+            
+            <div id="moduleInfo" style="display: none;">
+                <h2>Modules:</h2>
+                <div id="moduleList"></div>
+                <button id="deleteModulesBtn">Delete Modules</button>
+            </div>
+            <div id="moduleInfo" style="display: none;">
+                <h2>Modules:</h2>
+                <div id="moduleList"></div>
+                <button id="deleteModulesBtn">Delete Modules</button>
+            </div>
+            <div class="input-section">
+                <button id="createSessionBtn">Create Session</button>
+            </div>
+            
+           
+    <script>
+      const batchSelect = document.getElementById("batchSelect");
+const degreeSelect = document.getElementById("degreeSelect");
+const lectureSelect = document.getElementById("lectureSelect");
+const semesterYearSelect = document.getElementById("semesterYearSelect");
+const semesterSelect = document.getElementById("semesterSelect");
+const yearSelect = document.getElementById("yearSelect");
+const studentInfoDiv = document.getElementById("studentInfo");
+const moduleInfoDiv = document.getElementById("moduleInfo");
+const moduleListDiv = document.getElementById("moduleList");
+const deleteModulesBtn = document.getElementById("deleteModulesBtn");
+const createSessionBtn = document.getElementById("createSessionBtn");
+// Fetch batch information from server using AJAX
+fetch("get_batches.php")
+    .then(response => response.json())
+    .then(data => {
+        data.forEach(batch => {
+            const option = document.createElement("option");
+            option.value = batch;
+            option.textContent = `${batch}`;
+            batchSelect.appendChild(option);
+        });
+    });
+
+// Fetch coordinator lecture IDs from server using AJAX
+fetch("get_lectures.php?role=coordinator")
+    .then(response => response.json())
+    .then(data => {
+        data.forEach(lectureId => {
+            const option = document.createElement("option");
+            option.value = lectureId;
+            option.textContent = `${lectureId}`;
+            lectureSelect.appendChild(option);
+        });
+    });
+
+// Fetch module semesters from server using AJAX after batch is selected
+batchSelect.addEventListener("change", () => {
+    const selectedBatch = batchSelect.value;
+    if (selectedBatch) {
+        // Show semester and year options
+        semesterYearSelect.style.display = "block";
+
+        // Fetch student roll numbers based on the selected batch
+        fetch(`get_students.php?batch=${selectedBatch}`)
+            .then(response => response.json())
+            .then(data => {
+                // Clear previous student info
+                studentInfoDiv.innerHTML = "";
+
+                data.forEach(student => {
+                    const studentDiv = document.createElement("div");
+                    studentDiv.textContent = `Name: ${student.name}, Roll Number: ${student.roll_number}`;
+                    studentInfoDiv.appendChild(studentDiv);
+                });
+            });
+
+        // Fetch module semesters
+        fetch("get_semesters.php")
+            .then(response => response.json())
+            .then(data => {
+                // Clear previous semester options
+                semesterSelect.innerHTML = "<option value='' disabled selected>Select a semester</option>";
+
+                // Populate semester options
+                data.forEach(semester => {
+                    const option = document.createElement("option");
+                    option.value = semester;
+                    option.textContent = `${semester}`;
+                    semesterSelect.appendChild(option);
+                });
+            });
+
+        // Fetch module years
+        fetch("get_years.php")
+            .then(response => response.json())
+            .then(data => {
+                // Clear previous year options
+                yearSelect.innerHTML = "<option value='' disabled selected>Select a year</option>";
+
+                // Populate year options
+                data.forEach(year => {
+                    const option = document.createElement("option");
+                    option.value = year;
+                    option.textContent = `${year}`;
+                    yearSelect.appendChild(option);
+                });
+            });
+
+        // Fetch degree names
+        fetch("get_degrees.php")
+            .then(response => response.json())
+            .then(data => {
+                // Clear previous degree options
+                degreeSelect.innerHTML = "<option value='' disabled selected>Select a degree</option>";
+
+                // Populate degree options
+                data.forEach(degree => {
+                    const option = document.createElement("option");
+                    option.value = degree;
+                    option.textContent = `${degree}`;
+                    degreeSelect.appendChild(option);
+                });
+            });
+    } else {
+        // Hide semester and year options if no batch is selected
+        semesterYearSelect.style.display = "none";
+    }
+});
+
+// View Modules Button Click Handler
+viewModulesBtn.addEventListener("click", () => {
+    const selectedSemester = semesterSelect.value;
+    const selectedYear = yearSelect.value;
+    const selectedDegree = degreeSelect.value; // Adjust this based on your HTML element
+
+    if (selectedSemester && selectedYear && selectedDegree) {
+        fetch(`get_modules.php?semester=${selectedSemester}&year=${selectedYear}&degree_name=${selectedDegree}`)
+            .then(response => response.json())
+            .then(data => {
+                // Clear previous module information
+                moduleListDiv.innerHTML = "";
+
+                const uniqueModuleNames = new Set(data);
+
+                if (uniqueModuleNames.size > 0) {
+                    uniqueModuleNames.forEach(moduleName => {
+                        const moduleDiv = document.createElement("div");
+                        moduleDiv.textContent = `Module Name: ${moduleName}`;
+                        moduleListDiv.appendChild(moduleDiv);
+                    });
+                } else {
+                    const noModulesDiv = document.createElement("div");
+                    noModulesDiv.textContent = "No modules found for the selected criteria.";
+                    moduleListDiv.appendChild(noModulesDiv);
+                }
+
+                // Show the module information section
+                moduleInfoDiv.style.display = "block";
+            })
+            .catch(error => {
+                console.error("Error fetching modules:", error);
+                moduleListDiv.innerHTML = "An error occurred while fetching modules.";
+            });
+    } else {
+        alert("Please select a semester, year, and degree.");
+    }
+});
+
+// Delete Modules Button Click Handler
+deleteModulesBtn.addEventListener("click", () => {
+    const selectedSemester = semesterSelect.value;
+    const selectedYear = yearSelect.value;
+    const selectedDegree = degreeSelect.value; // Adjust this based on your HTML element
+
+    if (selectedSemester && selectedYear && selectedDegree) {
+        if (confirm("Are you sure you want to delete the selected modules?")) {
+            fetch(`delete_modules.php?semester=${selectedSemester}&year=${selectedYear}&degree_name=${selectedDegree}`, {
+                method: "DELETE"
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert("Modules deleted successfully.");
+                    moduleListDiv.innerHTML = ""; // Clear the module list
+                    moduleInfoDiv.style.display = "none"; // Hide the module info section
+                } else {
+                    alert("An error occurred while deleting modules.");
+                }
+            })
+            .catch(error => {
+                console.error("Error deleting modules:", error);
+                alert("An error occurred while deleting modules.");
+            });
+        }
+    } else {
+        alert("Please select a semester, year, and degree.");
+    }
+});
+// Create Session Button Click Handler
+createSessionBtn.addEventListener("click", () => {
+    // Calculate the center of the screen
+    const screenWidth = window.screen.width;
+    const screenHeight = window.screen.height;
+    const popupWidth = 600; // Adjust the width of the popup window
+    const popupHeight = 400; // Adjust the height of the popup window
+    const leftPosition = (screenWidth - popupWidth) / 2;
+    const topPosition = (screenHeight - popupHeight) / 2;
+
+    // Open a new popup window for creating a session
+    const sessionWindow = window.open("session.html", "Create Session", `width=${popupWidth},height=${popupHeight},left=${leftPosition},top=${topPosition}`);
+
+    // You can also optionally focus on the new window
+    sessionWindow.focus();
+});
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Session Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Session Dashboard</h1>
+    <table id="sessionTable">
+        <tr>
+            <th>Session Number</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Session</th>
+            <th>Lecture Name</th>
+            <th>Lecture ID</th>
+            <th>Actions</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>2023-07-19</td>
+            <td>10:00 AM</td>
+            <td>Session 1</td>
+            <td>Lecture 1</td>
+            <td>12345</td>
+            <td>
+                <button onclick="editRow(this)">Edit</button>
+                <button onclick="deleteRow(this)">Delete</button>
+            </td>
+        </tr>
+    </table>
+
+    <h2>Add Data</h2>
+    <form id="dataForm">
+        <label for="sessionNumber">Session Number:</label>
+        <input type="text" id="sessionNumber" name="sessionNumber"><br><br>
+        <label for="date">Date:</label>
+        <input type="text" id="date" name="date"><br><br>
+        <label for="time">Time:</label>
+        <input type="text" id="time" name="time"><br><br>
+        <label for="sessionName">Session Name:</label>
+        <input type="text" id="sessionName" name="sessionName"><br><br>
+        <label for="lectureName">Lecture Name:</label>
+        <input type="text" id="lectureName" name="lectureName"><br><br>
+        <label for="lectureID">Lecture ID:</label>
+        <input type="text" id="lectureID" name="lectureID"><br><br>
+        <input type="submit" value="Add Data">
+    </form>
+
+    <script src="script.js"></script>
+</body>
+</html>

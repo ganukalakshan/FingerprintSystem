@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        #result {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .export-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        #chartContainer {
+            width: 400px;
+            height: 300px;
+            margin: 0 auto;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Attendance Report</h1>
+
+    <form id="attendanceForm">
+        <label for="studentID">Student ID:</label>
+        <input type="text" id="studentID" required>
+        <br><br>
+        <label for="degreeProgram">Degree Program:</label>
+        <select id="degreeProgram" required>
+            <option value="BSc">BSc</option>
+            <option value="BA">BA</option>
+            <option value="BBA">BBA</option>
+            <!-- Add more options as needed -->
+        </select>
+        <br><br>
+        <label for="batchNumber">Batch Number:</label>
+        <select id="batchNumber" required>
+            <option value="2019">2019</option>
+            <option value="2020">2020</option>
+            <option value="2021">2021</option>
+            <!-- Add more options as needed -->
+        </select>
+        <br><br>
+        <label for="year">Year:</label>
+        <select id="year" required>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <!-- Add more options as needed -->
+        </select>
+        <br><br>
+        <label for="semester">Semester:</label>
+        <select id="semester" required>
+            <option value="1">1st Semester</option>
+            <option value="2">2nd Semester</option>
+            <option value="3">3rd Semester</option>
+            <!-- Add more options as needed -->
+        </select>
+        <br><br>
+        <label for="totalLectures">Total Lectures:</label>
+        <input type="number" id="totalLectures" required>
+        <br><br>
+        <label for="attendedLectures">Attended Lectures:</label>
+        <input type="number" id="attendedLectures" required>
+        <br><br>
+        <input type="submit" value="Calculate Attendance">
+    </form>
+
+    <div id="result"></div>
+
+    <div id="chartContainer">
+        <canvas id="chart"></canvas>
+    </div>
+
+    <div class="export-buttons">
+        <button onclick="exportToCsv()">Export to CSV</button>
+        <button onclick="exportToPdf()">Export to PDF</button>
+        <button onclick="exportToExcel()">Export to Excel</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.1/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.getElementById("attendanceForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent form submission
+
+            var studentID = document.getElementById("studentID").value;
+            var degreeProgram = document.getElementById("degreeProgram").value;
+            var batchNumber = document.getElementById("batchNumber").value;
+            var year = document.getElementById("year").value;
+            var semester = document.getElementById("semester").value;
+            var totalLectures = parseInt(document.getElementById("totalLectures").value);
+            var attendedLectures = parseInt(document.getElementById("attendedLectures").value);
+
+            var attendancePercentage = (attendedLectures / totalLectures) * 100;
+
+            var resultDiv = document.getElementById("result");
+            if (isNaN(attendancePercentage)) {
+                resultDiv.innerHTML = "Please enter valid numbers.";
+            } else {
+                resultDiv.innerHTML = "Attendance Percentage: " + attendancePercentage.toFixed(2) + "%";
+                
+                if (attendancePercentage >= 80) {
+                    resultDiv.innerHTML += "<br>Congratulations! You are eligible to write the exam.";
+                } else {
+                    resultDiv.innerHTML += "<br>Sorry! You are not eligible to write the exam.";
+                }
+
+                resultDiv.innerHTML += "<br><br>Student ID: " + studentID;
+                resultDiv.innerHTML += "<br>Program: " + degreeProgram;
+                resultDiv.innerHTML += "<br>Batch: " + batchNumber;
+                resultDiv.innerHTML += "<br>Year: " + year;
+                resultDiv.innerHTML += "<br>Semester: " + semester;
+
+                // Create the bar chart
+                var ctx = document.getElementById("chart").getContext("2d");
+                var chart = new Chart(ctx, {
+                    type: "bar",
+                    data: {
+                        labels: ["Attendance Percentage"],
+                        datasets: [
+                            {
+                                label: "Attendance Percentage",
+                                data: [attendancePercentage.toFixed(2)],
+                                backgroundColor: "rgba(54, 162, 235, 0.8)"
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100
+                            }
+                        }
+                    }
+                });
+            }
+        });
+
+        function exportToCsv() {
+            var attendancePercentage = parseFloat(document.getElementById("result").innerText.split(':')[1]);
+            var studentID = document.getElementById("studentID").value;
+
+            var csvContent = "Student ID,Attendance Percentage\n" + studentID + "," + attendancePercentage.toFixed(2) + "%";
+
+            var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8" });
+            saveAs(blob, "attendance_report.csv");
+        }
+
+        function exportToPdf() {
+            var attendancePercentage = parseFloat(document.getElementById("result").innerText.split(':')[1]);
+            var studentID = document.getElementById("studentID").value;
+
+            var doc = new jsPDF();
+            doc.text("Student ID: " + studentID, 10, 10);
+            doc.text("Attendance Percentage", 10, 20);
+            doc.text(attendancePercentage.toFixed(2) + "%", 10, 30);
+            doc.save("attendance_report.pdf");
+        }
+
+        function exportToExcel() {
+            var attendancePercentage = parseFloat(document.getElementById("result").innerText.split(':')[1]);
+            var studentID = document.getElementById("studentID").value;
+
+            var wb = XLSX.utils.book_new();
+            var ws = XLSX.utils.json_to_sheet([{ "Student ID": studentID, "Attendance Percentage": attendancePercentage.toFixed(2) + "%" }]);
+            XLSX.utils.book_append_sheet(wb, ws, "Attendance Report");
+            var wbout = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+            saveAs(new Blob([wbout], { type: "application/octet-stream" }), "attendance_report.xlsx");
+        }
+    </script>
+</body>
+</html>

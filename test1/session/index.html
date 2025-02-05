@@ -1,0 +1,32 @@
+<?php
+
+require_once("create_dashboard.php");
+
+$student_id = $_POST["student_id"];
+
+$attendance = create_dashboard($student_id);
+
+?>
+
+<div id="attendance">
+    <table>
+        <thead>
+            <tr>
+                <th>Session Number</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($attendance as $session): ?>
+                <tr>
+                    <td><?php echo $session["session_number"]; ?></td>
+                    <td><?php echo $session["date"]; ?></td>
+                    <td><?php echo $session["time"]; ?></td>
+                    <td><?php echo $session["status"]; ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+</div>

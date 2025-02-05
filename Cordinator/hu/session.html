@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        h1, h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"], input[type="date"], input[type="time"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        input[type="submit"] {
+            background-color: #4caf50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+    <title>Session Management</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Load session data on page load
+            loadSessionData();
+    
+            // Submit form data using AJAX
+            $('#sessionForm').submit(function(event) {
+                event.preventDefault();
+                var formData = $(this).serialize();
+                
+                $.ajax({
+                    type: 'POST',
+                    url: 'insert_session.php',
+                    data: formData,
+                    success: function(response) {
+                        $('#message').html(response);
+                        loadSessionData(); // Reload data after successful submission
+                    }
+                });
+            });
+    
+            // Load session data using AJAX
+            function loadSessionData() {
+                $.ajax({
+                    type: 'GET',
+                    url: 'get_sessions1.php',
+                    success: function(response) {
+                        $('#sessionTable').html(response);
+                    }
+                });
+            }
+    
+            // Fetch module name based on module ID
+            $('#module_id').on('keyup', function() {
+                var enteredModuleId = $(this).val();
+                
+                if (enteredModuleId !== '') {
+                    $.ajax({
+                        type: 'GET',
+                        url: 'get_module_name.php?module_id=' + enteredModuleId,
+                        success: function(response) {
+                            $('#module_name').html(response);
+                            $('#moduleSelect').val(enteredModuleId); // Auto-select the module in the dropdown
+                        }
+                    });
+                } else {
+                    $('#module_name').html('');
+                    $('#moduleSelect').val(''); // Clear the selection if module ID is empty
+                }
+            });
+        });
+    </script>
+    
+</head>
+<body>
+    <h1>Session Management</h1>
+    <form id="sessionForm" method="post">
+        Session Number: <input type="text" name="session_number"><br>
+        Date: <input type="date" name="date"><br>
+        Time: <input type="time" name="time"><br>
+        Module ID: <input type="text" name="module_id"><br>
+        Lecturer ID: <input type="text" name="lecturer_id"><br>
+        <input type="submit" value="Add Session">
+    </form>
+    Module ID:
+    <select id="moduleSelect">
+        <option value="">Select a Module</option>
+        <!-- Populate dropdown options using AJAX -->
+    </select>
+    <div id="message"></div>
+    <h2>Session List</h2>
+    <table id="sessionTable" border="1">
+        <tr>
+            <th>Session Number</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Module ID</th>
+            <th>Lecturer ID</th>
+        </tr>
+    </table>
+</body>
+</html>

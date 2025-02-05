@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <!-- <title>Responsive Sidebar Menu</title> -->
+    <link rel="stylesheet" href="Studentstyle.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+  </head>
+  <body>
+    <div class="container">
+    <input type="checkbox" id="check">
+    <label for="check">
+      <i class="fas fa-bars" id="btn"></i>
+      <i class="fas fa-times" id="cancel"></i>
+    </label>
+
+    <!--Sidebar-->
+    <div class="sidebar">
+      <header>STUDENT</header>
+      <a href="Profile.html"  target="contentFrame">
+        <i class="fas fa-qrcode"></i>
+        <span>Profile</span>
+      </a>
+      <a href="#">
+        <i class="fas fa-link"></i>
+        <span>Report</span>
+      </a>
+      <a href="#">
+         <i class="fas fa-calendar"></i>
+        <span>Attendance</span>
+      </a>
+      <a href="#">
+        <i class="far fa-question-circle"></i>
+        <span>Course</span>
+      </a>
+      <a href="#">
+        <i class="far fa-envelope"></i>
+        <span>Contact</span>
+      </a>
+      <a href="../studentlogin.html">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+    </div>
+    
+    <!--MainPage html pro-->
+    <div class="mainContent">
+      <iframe src="Profile.html" frameboard="0" name="contentFrame" height="800" width="100%"></iframe>
+
+  </div>
+
+   <!-- Add Bootstrap JS -->
+   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+ </body>
+</html>

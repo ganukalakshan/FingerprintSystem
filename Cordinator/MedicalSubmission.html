@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medical Submission</title>
+    <link rel="stylesheet" type="text/css" href="styley.css">
+    <style>
+        body {
+            position: relative; /* Set the body as a reference for positioning */
+        }
+
+        .go-to-cordinator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #007bff;
+            color: #ffffff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Medical Submission Form</h1>
+    <form action="submit_medical.php" method="post">
+        <label for="reference_no">Reference No:</label>
+        <input type="text" name="reference_no" required><br>
+        
+        <label for="student_id">Student ID:</label>
+        <input type="text" name="student_id" required><br>
+        
+        <label for="start_date">Start Date:</label>
+        <input type="date" name="start_date" required><br>
+        
+        <label for="end_date">End Date:</label>
+        <input type="date" name="end_date" required><br>
+        
+        <label for="date_of_submission">Date of Submission:</label>
+        <input type="date" name="date_of_submission" required><br>
+        
+        <label for="lecture_id">cordinator id:</label>
+        <input type="text" name="lecture_id" required><br>
+        
+        <label for="status">Status:</label>
+        <input type="number" name="status" required><br>
+        
+        <label for="remark">Remark:</label>
+        <input type="text" name="remark" required><br>
+        
+        <input type="submit" value="Submit">    
+      
+    </form>
+
+    <form action="view_submissions.php" method="get">
+        <input type="submit" value="View Submissions">
+    </form>
+
+     <!-- Go to Cordinator button -->
+     <a href="cordinatorindex.html" class="go-to-cordinator">Go back to Cordinatar</a>
+
+
+</body>
+</html>

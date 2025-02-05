@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Biometrics Registration</title>
+</head>
+<body>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right bottom, #FFA726, #FB8C00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 400px;
+        }
+
+        .container h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .container form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container label, .container input, .container select {
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .container button {
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .container button:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+    </style>
+    <h1>Biometrics Registration</h1>
+    <div class="container">
+        <h1>Biometrics Registration</h1>
+        <form method="post" action="freg.php">
+            <label for="student_id">Student ID:</label>
+            <input type="text" id="student_id" name="student_id" required><br>
+            
+            <!-- Include other form fields here -->
+            
+            <label for="fingerPrint1">Fingerprint 1:</label>
+            <input type="text" id="fingerPrint1" name="fingerPrint1" required><br>
+            
+            <label for="fingerPrint2">Fingerprint 2:</label>
+            <input type="text" id="fingerPrint2" name="fingerPrint2" required><br>
+            
+            <button type="submit" id="registerButton">Register</button>
+        </form>
+    </div>
+    <!-- Rest of your HTML content -->
+</body>
+</html>

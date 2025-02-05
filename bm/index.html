@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Attendance Calculator</title>
+  <!-- Add Bootstrap CSS link here -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+  <div class="container mt-5">
+    <h1 class="text-center">Student Attendance Calculator</h1>
+    <div class="row mt-4">
+      <div class="col-md-6 offset-md-3">
+        <div class="mt-4" id="result" style="display: none;">
+          <h3>Attendance Percentage:</h3>
+          <canvas id="attendanceChart" width="200" height="200"></canvas>
+          <p id="percentage"></p>
+        </div>
+        <form id="attendanceForm">
+          <div class="form-group">
+            <label for="totalClasses">Total Classes (1-15)</label>
+            <input type="number" class="form-control" id="totalClasses" min="1" max="15" required>
+          </div>
+          <div class="form-group">
+            <label for="attendedClasses">Attended Classes</label>
+            <input type="number" class="form-control" id="attendedClasses" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Calculate</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Bootstrap JS and jQuery links here -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  
+  <!-- Add Chart.js library -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    // Function to calculate attendance percentage and update the chart
+    function calculateAttendance() {
+      const totalClasses = parseFloat(document.getElementById('totalClasses').value);
+      const attendedClasses = parseFloat(document.getElementById('attendedClasses').value);
+
+      if (isNaN(totalClasses) || isNaN(attendedClasses)) {
+        alert("Please enter valid numbers.");
+        return;
+      }
+
+      let attendancePercentage = (attendedClasses / totalClasses) * 100;
+
+      // Apply condition for 100% attendance if attended 15 or more classes
+      if (attendedClasses >= 15) {
+        attendancePercentage = 100;
+      }
+      // Apply condition for higher than 80% attendance if attended 13 or more classes
+      else if (attendedClasses >= 13) {
+        attendancePercentage = Math.max(attendancePercentage, 80);
+      }
+
+      // Update chart data
+      const ctx = document.getElementById('attendanceChart').getContext('2d');
+      const myChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Attended', 'Missed'],
+          datasets: [{
+            data: [attendancePercentage, 100 - attendancePercentage],
+            backgroundColor: ['#36A2EB', '#FF6384'],
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+        },
+      });
+
+      // Display result
+      document.getElementById('percentage').innerText = attendancePercentage.toFixed(2) + '%';
+      document.getElementById('result').style.display = 'block';
+    }
+
+    // Event listener for form submission
+    document.getElementById('attendanceForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      calculateAttendance();
+    });
+  </script>
+</body>
+</html>
